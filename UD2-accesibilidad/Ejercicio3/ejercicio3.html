@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicio 3 - Siglas y fechas accesibles</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <h1>Terminología de accesibilidad web</h1>
+
+    <section class="cards">
+      <article class="card">
+        <h2>Estándares web</h2>
+
+        <p>
+          El estándar
+          <span class="badge-sigla">
+            <span class="sr-only">W C A G</span>
+            <span aria-hidden="true">WCAG</span>
+          </span>
+          es importante.
+        </p>
+
+        <p>
+          Última revisión:
+          <time datetime="2026-09-28">
+            <span class="sr-only">28 de septiembre de 2026</span>
+            <span aria-hidden="true">28/09/2026</span>
+          </time>
+        </p>
+      </article>
+
+      <article class="card">
+        <h2 class="badge-sigla">WAI</h2>
+
+        <p>
+          Una de las principales iniciativas del
+          <abbr title="World Wide Web Consortium">W3C</abbr>
+          es la
+          <abbr title="Web Accessibility Initiative">WAI</abbr>
+          (Iniciativa de Accesibilidad Web), que se encarga del desarrollo
+          de normas de accesibilidad.
+        </p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

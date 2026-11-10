@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accesibilidad web: ejemplos corregidos</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <header class="header">
+    <h1>Accesibilidad web: ejemplos corregidos</h1>
+
+    <nav aria-label="Menú principal">
+      <ul>
+        <li>
+          <a href="#formularios">Menú 1</a>
+          <ul>
+            <li><a href="#formularios">Submenú 1.1</a></li>
+            <li><a href="#imagenes">Submenú 1.2</a></li>
+            <li><a href="#tablas">Submenú 1.3</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#wai-aria">Menú 2</a>
+          <ul>
+            <li><a href="#tooltip">Submenú 2.1</a></li>
+            <li><a href="#desplegable">Submenú 2.2</a></li>
+            <li><a href="#tabs">Submenú 2.3</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section aria-labelledby="titulo-formularios">
+      <h2 id="titulo-formularios">Formularios</h2>
+
+      <form method="post" action="#" aria-labelledby="titulo-formularios">
+        <fieldset>
+          <legend>Información personal</legend>
+
+          <div class="campo">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" required autocomplete="name">
+          </div>
+
+          <div class="campo">
+            <label for="correo">Correo electrónico</label>
+            <input type="email" id="correo" name="correo" required autocomplete="email">
+          </div>
+
+          <div class="campo">
+            <label for="pagina">Página personal</label>
+            <input type="url" id="pagina" name="pagina" placeholder="https://ejemplo.com">
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Otra información</legend>
+
+          <div class="campo">
+            <label for="fecha">Fecha</label>
+            <input type="date" id="fecha" name="fecha">
+          </div>
+
+          <div class="campo">
+            <label for="mes">Mes</label>
+            <input type="month" id="mes" name="mes">
+          </div>
+
+          <div class="campo">
+            <label for="semana">Semana</label>
+            <input type="week" id="semana" name="semana">
+          </div>
+
+          <div class="campo">
+            <label for="hora">Hora</label>
+            <input type="time" id="hora" name="hora">
+          </div>
+
+          <div class="campo">
+            <label for="fecha-hora">Fecha y hora</label>
+            <input type="datetime-local" id="fecha-hora" name="fecha-hora">
+          </div>
+
+          <div class="campo">
+            <label for="numero">Número, entre -10 y 10</label>
+            <input type="number" id="numero" name="numero" min="-10" max="10" value="0">
+          </div>
+
+          <div class="campo">
+            <label for="intervalo">Intervalo, de 0 a 10</label>
+            <input type="range" id="intervalo" name="intervalo" min="0" max="10" value="0">
+          </div>
+
+          <div class="campo">
+            <label for="telefono">Teléfono</label>
+            <input type="tel" id="telefono" name="telefono" autocomplete="tel">
+          </div>
+
+          <div class="campo">
+            <label for="busqueda">Búsqueda</label>
+            <input type="search" id="busqueda" name="busqueda">
+          </div>
+
+          <div class="campo">
+            <label for="color">Color favorito</label>
+            <input type="color" id="color" name="color" value="#2563eb">
+          </div>
+        </fieldset>
+
+        <button type="reset">Borrar</button>
+        <button type="submit">Enviar</button>
+      </form>
+    </section>
+
+    <section aria-labelledby="titulo-mapa">
+      <h2 id="titulo-mapa">Mapa de imágenes</h2>
+
+      <img src="img/mapa_sudamerica.jpg" alt="Mapa de América del Sur con enlaces a Brasil, Uruguay y Argentina" usemap="#image-map">
+
+      <map name="image-map">
+        <area target="_blank" alt="Ir a la página de Brasil en Wikipedia" href="https://es.wikipedia.org/wiki/Brasil" coords="86,158,109,133,111,96,138,99,168,73,168,88,178,100,201,90,214,90,222,78,230,95,218,113,230,115,232,106,265,117,309,133,327,145,322,169,306,193,304,225,297,248,276,257,289,254,253,266,251,277,253,295,235,317,227,324,200,307,219,284,212,274,211,264,192,252,191,237,191,228,187,217,177,214,171,201,150,190,134,176,143,185,122,177,107,180,106,171,97,169,88,164,90,139,94,146,100,139,110,131" shape="poly">
+
+        <area target="_blank" alt="Ir a la página de Uruguay en Wikipedia" href="https://es.wikipedia.org/wiki/Uruguay" coords="202,309,231,326,225,342,211,337,200,334,200,321" shape="poly">
+
+        <area target="_self" alt="Ir a la página de Argentina en Wikipedia" href="https://es.wikipedia.org/wiki/Argentina" coords="136,255,153,260,161,252,173,265,195,278,191,286,209,288,199,305,199,318,202,338,211,352,205,364,189,369,186,379,171,380,177,387,179,398,180,404,171,415,182,427,173,443,177,452,167,449,151,441,147,425,148,404,134,386,132,356,135,334,122,317" shape="poly">
+      </map>
+    </section>
+
+    <section aria-labelledby="titulo-imagenes">
+      <h2 id="titulo-imagenes">Imágenes y navegación</h2>
+
+      <nav aria-label="Navegación de imágenes">
+        <a href="#contenido">
+          <img src="./img/flecha-izq.gif" alt="">
+          <span class="sr-only">Ir al contenido principal</span>
+        </a>
+
+        <a href="#contenido">Índice</a>
+
+        <a href="#contenido">
+          <img src="./img/flecha-der.gif" alt="">
+          <span class="sr-only">Volver al contenido principal</span>
+        </a>
+      </nav>
+
+      <nav aria-label="Menú de secciones">
+        <ul>
+          <li><a href="#formularios"><img src="./img/logo.png" alt="">Únete</a></li>
+          <li><a href="#imagenes"><img src="./img/logo.png" alt="">Equipo</a></li>
+          <li><a href="#contacto"><img src="./img/logo.png" alt="">Contacto</a></li>
+          <li><a href="#wai-aria"><img src="./img/logo.png" alt="">Síguenos</a></li>
+        </ul>
+      </nav>
+
+      <p id="contacto">
+        Teléfono de contacto:
+        <img src="./img/telefono.gif" alt="Icono de teléfono">
+        <a href="tel:+34600000000">600 000 000</a>
+      </p>
+    </section>
+
+    <section aria-labelledby="titulo-enlaces">
+      <h2 id="titulo-enlaces">Enlaces descriptivos</h2>
+
+      <article>
+        <h3>A mi hija mayor se le ha caído su primer diente</h3>
+        <p>
+          Estábamos desayunando cuando de repente sucedió.
+          <a href="#titulo-enlaces">Más información sobre la caída del primer diente</a>.
+        </p>
+      </article>
+
+      <article>
+        <h3>A mi hija pequeña le ha salido su primera muela</h3>
+        <p>
+          Después de comer, la pequeña dijo que le molestaba la boca.
+          <a href="#titulo-enlaces">Más información sobre la primera muela</a>.
+        </p>
+      </article>
+    </section>
+
+    <section aria-labelledby="titulo-organizacion">
+      <h2 id="titulo-organizacion">Organización del contenido</h2>
+
+      <h3>Nombre de la empresa</h3>
+      <p>Eslogan de la empresa</p>
+
+      <article>
+        <h4>Noticia 1</h4>
+        <p>Desarrollo de la noticia 1.</p>
+      </article>
+
+      <article>
+        <h4>Noticia 2</h4>
+        <p>Desarrollo de la noticia 2.</p>
+      </article>
+    </section>
+
+    <section aria-labelledby="titulo-diagrama">
+      <h2 id="titulo-diagrama">Diagramas</h2>
+
+      <figure>
+        <img src="./img/disenio-centrado-usuario.png" alt="Diagrama del proceso de diseño centrado en el usuario: investigación, análisis, diseño, evaluación y mejora continua">
+        <figcaption>Diagrama del proceso de diseño centrado en el usuario.</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="titulo-tabla">
+      <h2 id="titulo-tabla">Tablas</h2>
+
+      <table>
+        <caption>Horario semanal de la clase 3.º A</caption>
+
+        <thead>
+          <tr>
+            <th scope="col">Hora</th>
+            <th scope="col">Lunes</th>
+            <th scope="col">Martes</th>
+            <th scope="col">Miércoles</th>
+            <th scope="col">Jueves</th>
+            <th scope="col">Viernes</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <th scope="row">10:00</th>
+            <td>Matemáticas</td>
+            <td>Matemáticas</td>
+            <td>Matemáticas</td>
+            <td>Matemáticas</td>
+            <td>Matemáticas</td>
+          </tr>
+          <tr>
+            <th scope="row">11:00</th>
+            <td>Lengua</td>
+            <td>Lengua</td>
+            <td>Lengua</td>
+            <td>Lengua</td>
+            <td>Lengua</td>
+          </tr>
+          <tr>
+            <th scope="row">12:00</th>
+            <td>Ciencias sociales</td>
+            <td>Ciencias naturales</td>
+            <td>Ciencias sociales</td>
+            <td>Ciencias naturales</td>
+            <td>Deporte</td>
+          </tr>
+          <tr>
+            <th scope="row">13:00</th>
+            <td>Inglés</td>
+            <td>Inglés</td>
+            <td>Inglés</td>
+            <td>Inglés</td>
+            <td>Música</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="titulo-contraste">
+      <h2 id="titulo-contraste">Contraste</h2>
+
+      <p class="importante">Este texto es importante.</p>
+    </section>
+
+    <section id="wai-aria" aria-labelledby="titulo-wai-aria">
+      <h2 id="titulo-wai-aria">Ejemplos con WAI-ARIA</h2>
+
+      <article id="tooltip" aria-labelledby="titulo-tooltip">
+        <h3 id="titulo-tooltip">Tooltips accesibles</h3>
+
+        <form aria-labelledby="titulo-tooltip">
+          <fieldset>
+            <legend>Datos de acceso</legend>
+
+            <div class="campo">
+              <label for="usuario">Usuario</label>
+              <input type="text" id="usuario" name="usuario" required autocomplete="username" aria-describedby="ayuda-usuario">
+              <p id="ayuda-usuario" class="tooltip">Tu usuario es tu correo electrónico.</p>
+            </div>
+
+            <div class="campo">
+              <label for="contrasena">Contraseña</label>
+              <input type="password" id="contrasena" name="contrasena" required autocomplete="current-password" aria-describedby="ayuda-contrasena">
+              <p id="ayuda-contrasena" class="tooltip">Tu contraseña es secreta y debe mantenerse privada.</p>
+            </div>
+
+            <button type="submit">Enviar</button>
+          </fieldset>
+        </form>
+      </article>
+
+      <article aria-labelledby="titulo-aleatorio">
+        <h3 id="titulo-aleatorio">Botón que actualiza un valor</h3>
+
+        <button id="obtener-random" type="button">Obtener número aleatorio</button>
+
+        <p>
+          <span id="random" aria-live="polite">0</span>
+        </p>
+      </article>
+
+      <article id="desplegable" aria-labelledby="titulo-desplegable">
+        <h3 id="titulo-desplegable">Desplegable accesible</h3>
+
+        <button id="boton-desplegable" type="button" aria-expanded="false" aria-controls="panel-desplegable">
+          Despliega la información
+        </button>
+
+        <div id="panel-desplegable" class="hidden">
+          <p>Aquí estoy… ^__^</p>
+        </div>
+      </article>
+
+      <article id="tabs" aria-labelledby="titulo-tabs">
+        <h3 id="titulo-tabs">Pestañas accesibles</h3>
+
+        <div class="tablist" role="tablist" aria-label="Secciones de ejemplo">
+          <button id="tab1" type="button" role="tab" aria-selected="true" aria-controls="panel1">
+            Sección 1
+          </button>
+
+          <button id="tab2" type="button" role="tab" aria-selected="false" aria-controls="panel2" tabindex="-1">
+            Sección 2
+          </button>
+        </div>
+
+        <div id="panel1" role="tabpanel" aria-labelledby="tab1" tabindex="0">
+          <p>Este es el cuerpo de la sección uno.</p>
+        </div>
+
+        <div id="panel2" role="tabpanel" aria-labelledby="tab2" tabindex="0" hidden>
+          <p>Este es el cuerpo de la sección dos.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="lib/jquery.js"></script>
+  <script src="js/scripts.js"></script>
+</body>
+
+</html>
