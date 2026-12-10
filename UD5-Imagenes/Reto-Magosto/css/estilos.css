@@ -1,0 +1,321 @@
+/**
+ *
+ * Estilos generales de magosto
+ * Autor: Marina Vega Vázques
+ * Fecha: 16/11/2026
+ * Fichero: estilos.css
+ *
+ */
+@charset "UTF-8";
+@import "./fonts.css";
+
+/*=============================================
+=            Estilos generales            =
+=============================================*/
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --fuente-cuerpo: 'Lato', Georgia, 'Times New Roman', serif;
+  --fuente-titulos: 'Arvo', 'Palatino Linotype', Palatino, serif;
+  --color-secundario: #633b25;
+  --color-texto: #38271e;
+  --color-texto-cabecera: #fff8ed;
+  --color-sobretitulos: #b65b2c;
+  --color-dorado: #ffd18a;
+  --bg-color: #f4ede2;
+  --bg-cabecera-pie: #37271e;
+  --bg-panel: #fffdf9;
+  --bg-lendas: #ead9c3;
+  --bg-fondos-formularios: #ffffff;
+  --color-pie-foto: #76675b;
+  --borde-inputs: #b9aa9b;
+  --color-valido: #39834b;
+  --color-invalido: #bd4035;
+
+  font: 14px/1.6 var(--fuente-cuerpo);
+  color: var(--color-texto);
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-areas:
+    "cabecera"
+    "menu"
+    "contenido"
+    "pie";
+  background-color: var(--bg-color);
+}
+
+img {
+  width: 100%;
+  object-fit: cover;
+}
+
+h1, h2, h3 {
+  font-family: var(--fuente-titulos);
+}
+
+h2 {
+  font-size: clamp(1.8rem, 1.2rem + 2vw, 3rem);
+  color: var(--color-secundario);
+}
+
+h3 {
+  font-size: 1.4rem;
+  color: var(--color-secundario);
+}
+
+figcaption {
+  color: var(--color-pie-foto);
+}
+
+.etiqueta,
+.sobretitulo {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  font-weight: 700;
+  color: var(--color-sobretitulos);
+}
+
+.dato-numero {
+  font-size: 4rem;
+  font-weight: bold;
+  line-height: 1;
+  font-family: Georgia, serif;
+}
+
+/*=============================================
+=            Estilos de la cabecera            =
+=============================================*/
+.cabecera {
+  grid-area: cabecera;
+  background-color: var(--bg-cabecera-pie);
+  color: var(--color-texto-cabecera);
+  text-align: center;
+}
+
+.cabecera h1 {
+  font-size: clamp(2.2rem, 1.5rem + 4vw, 4.5rem);
+  line-height: 1.08;
+  text-shadow: 2px 3px 8px #24130d;
+}
+
+.cabecera .sobretitulo {
+  color: #ffd79a;
+}
+
+.header-logo {
+  width: 150px;
+}
+
+/*=============================================
+=            Estilos del menú            =
+=============================================*/
+.menu {
+  grid-area: menu;
+  background-color: var(--color-secundario);
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+.menu a {
+  position: relative;
+  color: var(--color-texto-cabecera);
+  text-decoration: none;
+}
+
+.menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 3px;
+  border-radius: 20px;
+  background-color: var(--color-dorado);
+  transition: all 0.5s ease-out;
+}
+
+.menu a:hover,
+.menu a:focus-visible {
+  color: var(--color-dorado);
+}
+
+.menu a:hover::after,
+.menu a:focus-visible::after {
+  width: 100%;
+}
+
+/*=============================================
+=            Estilos del main            =
+=============================================*/
+.contenido {
+  grid-area: contenido;
+  width: min(1120px, 92%);
+  margin: 2.5rem auto;
+  display: grid;
+  gap: 1.8rem;
+  color: var(--color-texto);
+}
+
+.panel {
+  background-color: var(--bg-panel);
+  border-radius: 14px;
+  padding: clamp(1.2rem, 3vw, 2rem);
+  box-shadow: 0 5px 18px rgba(65, 39, 22, 0.09);
+  
+}
+
+.dato {
+  color: var(--color-texto-cabecera);
+  background-color: var(--color-secundario);
+}
+
+.dato:hover {
+  background-color: var(--color-sobretitulos);
+}
+
+.cards {
+  display: grid;
+  gap: 1.8rem;
+}
+
+.card {
+  background-color: var(--bg-panel);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 5px 18px rgba(65, 39, 22, 0.09);
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.card img {
+  height: 190px;
+  object-fit: cover;
+  border-radius: 8px;
+  filter: brightness(85%);
+}
+
+.card:hover img {
+  filter: brightness(100%);
+}
+
+.cartel {
+  filter: sepia(40%) contrast(110%) brightness(95%);
+  transition: filter 0.5s ease;
+}
+
+.cartel:hover {
+  filter: none;
+}
+
+.lendas {
+  background-color: var(--bg-lendas);
+}
+
+.btn {
+  background-color: var(--color-secundario);
+  color: #fff;
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 1.2rem;
+  padding: 1rem;
+  border: none;
+  border-radius: 6px;
+}
+
+.btn:hover {
+  outline: 3px solid var(--color-secundario);
+  outline-offset: 4px;
+}
+
+/*=============================================
+=            Estilos del formulario            =
+=============================================*/
+.contacto input,
+.contacto select,
+.contacto textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--borde-inputs);
+  border-radius: 6px;
+  background-color: var(--bg-fondos-formularios);
+}
+
+.contacto input:focus,
+.contacto select:focus,
+.contacto textarea:focus {
+  outline: 1px solid #a65d2b;
+  background-color: wheat;
+}
+
+.contacto input:valid,
+.contacto select:valid,
+.contacto textarea:valid {
+  outline: 1px solid var(--color-valido);
+}
+
+.contacto input:invalid,
+.contacto select:invalid,
+.contacto textarea:invalid {
+  outline: 1px solid var(--color-invalido);
+}
+
+.contacto label:has(+ :focus),
+.contacto label:has(:focus) {
+  font-weight: 700;
+}
+
+.contacto input[type="checkbox"] {
+  width: auto;
+  transform: scale(1.2);
+  accent-color: var(--color-secundario);
+}
+
+/*=============================================
+=            Estilos del pie            =
+=============================================*/
+.pie {
+  grid-area: pie;
+  background-color: var(--bg-cabecera-pie);
+  color: var(--color-texto-cabecera);
+}
+
+.pie a:hover {
+  color: #ffd79a;
+}
+
+/*=============================================
+=            Media queries            =
+=============================================*/
+@media (min-width: 768px) {
+  .cards {
+    grid-template-columns: repeat(auto-fit, minmax(280px, auto));
+  }
+}
+
+@media (min-width: 1024px) {
+  .cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+  }
+
+  .introduccion {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+
+}
